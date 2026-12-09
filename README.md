@@ -343,6 +343,49 @@ When signing up or logging in, Evalify provides dedicated portals based on user 
 
 ---
 
+## 🚢 Production Deployment
+
+### Option 1: Local Production Run
+```bash
+# 1. Build the frontend into optimized vendor chunks
+npm run build
+
+# 2. Start the unified production server
+npm start
+```
+The server will output:
+```plaintext
+📦 Serving frontend build from: .../frontend/dist
+✅ Connected to MongoDB: cluster0...
+Server is running on port: 3000
+```
+Open [http://localhost:3000](http://localhost:3000) to view your app.
+
+---
+
+### Option 2: Deploy to Render.com (One-Click)
+1. Push your repository to GitHub.
+2. In [Render Dashboard](https://dashboard.render.com), click **New -> Blueprint** and select your repository.
+3. Render will detect the included [`render.yaml`](./render.yaml) and configure the build settings automatically.
+4. Input your environment variables (`DB_URL`, `CLERK_...`, `STREAM_...`) in the Environment tab and deploy!
+
+---
+
+### Option 3: Deploy with Docker
+Build and launch the lightweight multi-stage Docker container:
+
+```bash
+# Build Docker image
+docker build -t evalify .
+
+# Run Docker container
+docker run -p 3000:5000 --env-file backend/.env evalify
+```
+
+The container will automatically expose the app at `http://localhost:3000`.
+
+---
+
 ## 📡 REST API Reference
 
 | Method | Endpoint | Description | Auth Required |

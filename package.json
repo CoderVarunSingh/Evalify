@@ -1,22 +1,22 @@
 {
   "name": "evalify",
   "version": "1.0.0",
-  "description": "",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
-    "start": "npm run start --prefix backend"
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "npm run build --prefix frontend",
+    "build:all": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "start": "node backend/src/server.js",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "test": "node scripts/test-phase8.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/CoderVarunSingh/Evalify.git"
+  "devDependencies": {
+    "concurrently": "^8.2.0"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/CoderVarunSingh/Evalify/issues"
-  },
-  "homepage": "https://github.com/CoderVarunSingh/Evalify#readme"
+  "description": ""
 }
