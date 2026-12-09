@@ -7,7 +7,7 @@ const getBaseURL = () => {
     return envUrl;
   }
   // In production, fallback to relative /api on the current host
-  return import.meta.env.DEV ? "http://localhost:3000/api" : "/api";
+  return import.meta.env.DEV ? "https://evalify-aykk.onrender.com/api" : "/api";
 };
 
 const axiosInstance = axios.create({
